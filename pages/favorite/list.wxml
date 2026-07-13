@@ -1,0 +1,19 @@
+<view class="container">
+  <view class="activity-list">
+    <view class="activity-item" wx:for="{{activities}}" wx:key="id" bindtap="onDetail" data-id="{{item.activityId}}">
+      <image class="activity-cover" src="{{item.cover || '/images/default-activity.png'}}" mode="aspectFill" />
+      <view class="activity-info">
+        <text class="activity-title">{{item.title || item.activityTitle}}</text>
+        <text class="activity-time">开始: {{item.startTime}}</text>
+        <text class="activity-location">地点: {{item.location || '待定'}}</text>
+      </view>
+      <view class="activity-action">
+        <text class="action-btn cancel" bindtap="onCancel" data-id="{{item.activityId}}">取消</text>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{activities.length === 0}}">
+      <text>暂无收藏的活动</text>
+      <button class="btn-link" bindtap="goExplore">去发现活动</button>
+    </view>
+  </view>
+</view>

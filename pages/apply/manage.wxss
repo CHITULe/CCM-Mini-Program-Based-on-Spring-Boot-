@@ -1,0 +1,147 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx 30rpx;
+}
+
+.tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24rpx 24rpx 0 0;
+  overflow: hidden;
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.1);
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 30rpx 0;
+  font-size: 30rpx;
+  color: #666;
+  position: relative;
+  background: transparent;
+}
+
+.tab.active {
+  color: #667eea;
+  font-weight: bold;
+  background: rgba(102, 126, 234, 0.1);
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 6rpx;
+  background: #667eea;
+  border-radius: 3rpx;
+}
+
+.badge {
+  background: #ff4d4f;
+  color: #fff;
+  font-size: 22rpx;
+  padding: 6rpx 14rpx;
+  border-radius: 20rpx;
+  margin-left: 10rpx;
+}
+
+.apply-list {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 0 0 24rpx 24rpx;
+  padding: 0 36rpx;
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.1);
+}
+
+.apply-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.apply-info {
+  flex: 1;
+}
+
+.apply-user {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.apply-club {
+  font-size: 26rpx;
+  color: #667eea;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.apply-reason {
+  font-size: 24rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.apply-time {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+}
+
+.apply-action {
+  display: flex;
+  gap: 16rpx;
+  margin-left: 20rpx;
+}
+
+.action-btn {
+  padding: 14rpx 24rpx;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  border: none;
+}
+
+.action-btn.approve {
+  background: linear-gradient(135deg, #52c41a 0%, #389e0d 100%);
+  color: #fff;
+}
+
+.action-btn.reject {
+  background: #ff4d4f;
+  color: #fff;
+}
+
+.apply-status {
+  text-align: right;
+}
+
+.status-text {
+  font-size: 26rpx;
+  padding: 12rpx 24rpx;
+  border-radius: 8rpx;
+}
+
+.status-text.APPROVED {
+  background: rgba(82, 196, 26, 0.1);
+  color: #52c41a;
+}
+
+.status-text.REJECTED {
+  background: rgba(255, 77, 79, 0.1);
+  color: #ff4d4f;
+}
+
+.empty {
+  text-align: center;
+  padding: 150rpx 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 30rpx;
+}

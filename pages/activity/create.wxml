@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="form">
+    <view class="input-group">
+      <text class="label">活动标题</text>
+      <input class="input" placeholder="请输入活动标题" value="{{title}}" bindinput="onTitleInput" />
+    </view>
+    <view class="input-group">
+      <text class="label">活动描述</text>
+      <textarea class="textarea" placeholder="请输入活动描述" value="{{description}}" bindinput="onDescInput" />
+    </view>
+    <view class="input-group">
+      <text class="label">活动地点</text>
+      <input class="input" placeholder="请输入活动地点" value="{{location}}" bindinput="onLocationInput" />
+    </view>
+    <view class="input-group">
+      <text class="label">开始时间</text>
+      <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+        <view class="picker-input">{{startDate || '请选择开始日期'}}</view>
+      </picker>
+      <picker mode="time" value="{{startTime}}" bindchange="onStartTimeChange">
+        <view class="picker-input">{{startTime || '请选择开始时间'}}</view>
+      </picker>
+    </view>
+    <view class="input-group">
+      <text class="label">结束时间</text>
+      <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+        <view class="picker-input">{{endDate || '请选择结束日期'}}</view>
+      </picker>
+      <picker mode="time" value="{{endTime}}" bindchange="onEndTimeChange">
+        <view class="picker-input">{{endTime || '请选择结束时间'}}</view>
+      </picker>
+    </view>
+    <view class="input-group">
+      <text class="label">报名截止时间</text>
+      <picker mode="date" value="{{deadlineDate}}" bindchange="onDeadlineDateChange">
+        <view class="picker-input">{{deadlineDate || '请选择截止日期'}}</view>
+      </picker>
+      <picker mode="time" value="{{deadlineTime}}" bindchange="onDeadlineTimeChange">
+        <view class="picker-input">{{deadlineTime || '请选择截止时间'}}</view>
+      </picker>
+    </view>
+    <view class="input-group" wx:if="{{isAdmin}}">
+      <text class="label">社团</text>
+      <picker mode="selector" range="{{clubs}}" range-key="name" bindchange="onClubChange">
+        <view class="picker-input">{{selectedClubName || '请选择社团'}}</view>
+      </picker>
+    </view>
+    <view class="input-group" wx:else>
+      <text class="label">社团</text>
+      <view class="picker-input selected">{{selectedClubName || clubs[0].name || '暂无管理的社团'}}</view>
+    </view>
+    <view class="input-group">
+      <text class="label">人数上限</text>
+      <input class="input" type="number" placeholder="请输入人数上限" value="{{maxParticipants}}" bindinput="onMaxInput" />
+    </view>
+    <button class="btn btn-primary" bindtap="onSubmit">发布活动</button>
+  </view>
+</view>

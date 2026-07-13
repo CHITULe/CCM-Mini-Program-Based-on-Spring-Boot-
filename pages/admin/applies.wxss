@@ -1,0 +1,81 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx 30rpx;
+}
+
+.apply-list {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24rpx;
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.apply-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 36rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.apply-info {
+  flex: 1;
+}
+
+.apply-user {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.apply-club {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.apply-reason {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.apply-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.apply-action {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-left: 20rpx;
+}
+
+.action-btn {
+  font-size: 26rpx;
+  padding: 14rpx 28rpx;
+  border-radius: 8rpx;
+  border: none;
+}
+
+.action-btn.approve {
+  background: linear-gradient(135deg, #52c41a 0%, #389e0d 100%);
+  color: #fff;
+}
+
+.action-btn.reject {
+  background: #ff4d4f;
+  color: #fff;
+}
+
+.empty {
+  text-align: center;
+  padding: 150rpx 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 30rpx;
+}

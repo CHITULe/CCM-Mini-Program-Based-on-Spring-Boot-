@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索社团" value="{{keyword}}" bindinput="onInput" />
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+  
+  <view class="club-list">
+    <view class="club-item" wx:for="{{clubs}}" wx:key="id" bindtap="onDetail" data-id="{{item.id}}">
+      <image class="club-avatar" src="{{item.avatar}}" mode="aspectFill" />
+      <view class="club-info">
+        <text class="club-name">{{item.name}}</text>
+        <text class="club-desc">{{item.description || '暂无简介'}}</text>
+        <view class="club-meta">
+          <text class="club-category">{{item.category}}</text>
+          <text class="club-members">{{item.currentMembers}}/{{item.maxMembers}}人</text>
+        </view>
+      </view>
+      <view class="club-action" wx:if="{{!item.isMember}}" bindtap="onApply" data-id="{{item.id}}" catch>
+        <text class="apply-btn">申请加入</text>
+      </view>
+      <view class="club-action" wx:else>
+        <text class="joined-btn">已加入</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="empty" wx:if="{{clubs.length === 0}}">
+    <text>暂无社团</text>
+  </view>
+</view>

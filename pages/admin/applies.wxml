@@ -1,0 +1,19 @@
+<view class="container">
+  <view class="apply-list">
+    <view class="apply-item" wx:for="{{applies}}" wx:key="id">
+      <view class="apply-info">
+        <text class="apply-user">{{item.nickname}}</text>
+        <text class="apply-club">申请加入: {{item.clubName}}</text>
+        <text class="apply-reason">理由: {{item.reason}}</text>
+        <text class="apply-time">申请时间: {{item.createTime}}</text>
+      </view>
+      <view class="apply-action">
+        <text class="action-btn approve" bindtap="onApprove" data-id="{{item.id}}">通过</text>
+        <text class="action-btn reject" bindtap="onReject" data-id="{{item.id}}">拒绝</text>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{applies.length === 0}}">
+    <text>暂无待审核申请</text>
+  </view>
+</view>

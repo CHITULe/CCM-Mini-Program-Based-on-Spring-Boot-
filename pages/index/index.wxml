@@ -1,0 +1,79 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索社团/活动" bindinput="onSearchInput" />
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+  
+  <!-- 公告轮播 -->
+  <swiper class="notice-swiper" indicator-dots autoplay circular>
+    <swiper-item wx:for="{{notices}}" wx:key="id">
+      <view class="notice-item" bindtap="onNoticeDetail" data-id="{{item.id}}">
+        <text class="notice-title">{{item.title}}</text>
+      </view>
+    </swiper-item>
+  </swiper>
+  
+  <!-- 功能入口 -->
+  <view class="menu-grid">
+    <view class="menu-item" bindtap="onNavigate" data-url="/pages/club/club">
+      <view class="menu-icon">🏠</view>
+      <text class="menu-text">社团列表</text>
+    </view>
+    <view class="menu-item" bindtap="onNavigate" data-url="/pages/activity/activity">
+      <view class="menu-icon">📋</view>
+      <text class="menu-text">活动列表</text>
+    </view>
+    <view class="menu-item" bindtap="onScanCode">
+      <view class="menu-icon">📱</view>
+      <text class="menu-text">扫码签到</text>
+    </view>
+    <view class="menu-item" bindtap="onNavigate" data-url="/pages/notice/notice">
+      <view class="menu-icon">📢</view>
+      <text class="menu-text">公告中心</text>
+    </view>
+    <view class="menu-item" bindtap="onNavigate" data-url="/pages/profile/profile">
+      <view class="menu-icon">👤</view>
+      <text class="menu-text">个人中心</text>
+    </view>
+    <view class="menu-item" bindtap="onNavigate" data-url="/pages/apply/list">
+      <view class="menu-icon">📝</view>
+      <text class="menu-text">我的申请</text>
+    </view>
+  </view>
+  
+  <!-- 社团推荐 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">推荐社团</text>
+      <text class="section-more" bindtap="onNavigate" data-url="/pages/club/club">更多></text>
+    </view>
+    <view class="club-list">
+      <view class="club-card" wx:for="{{clubs}}" wx:key="id" bindtap="onClubDetail" data-id="{{item.id}}">
+        <image class="club-avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <view class="club-info">
+          <text class="club-name">{{item.name}}</text>
+          <text class="club-desc">{{item.description || '暂无简介'}}</text>
+          <text class="club-members">{{item.currentMembers}}人</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 最新活动 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">最新活动</text>
+      <text class="section-more" bindtap="onNavigate" data-url="/pages/activity/activity">更多></text>
+    </view>
+    <view class="activity-list">
+      <view class="activity-card" wx:for="{{activities}}" wx:key="id" bindtap="onActivityDetail" data-id="{{item.id}}">
+        <view class="activity-info">
+          <text class="activity-title">{{item.title}}</text>
+          <text class="activity-club">{{item.clubName}}</text>
+          <text class="activity-time">{{item.startTime}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

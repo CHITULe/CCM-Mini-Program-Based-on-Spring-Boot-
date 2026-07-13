@@ -1,0 +1,16 @@
+<view class="container">
+  <view class="title">我负责的社团</view>
+  <view class="club-list">
+    <view class="club-item" wx:for="{{clubs}}" wx:key="id" bindtap="onManage" data-id="{{item.id}}" data-name="{{item.name}}">
+      <view class="club-info">
+        <text class="club-name">{{item.name}}</text>
+        <text class="club-category">{{item.category}}</text>
+      </view>
+      <text class="club-arrow">></text>
+    </view>
+    <view class="empty" wx:if="{{clubs.length === 0}}">
+      <text>暂无负责的社团</text>
+      <text class="tip">请联系管理员分配社团</text>
+    </view>
+  </view>
+</view>

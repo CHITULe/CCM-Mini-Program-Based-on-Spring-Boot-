@@ -1,0 +1,20 @@
+<view class="container">
+  <button class="add-btn" bindtap="onAdd">+ 新建社团</button>
+  <view class="club-list">
+    <view class="club-item" wx:for="{{clubs}}" wx:key="id">
+      <view class="club-info">
+        <text class="club-name">{{item.name}}</text>
+        <text class="club-desc">{{item.description}}</text>
+        <text class="club-leader">社长: {{item.leaderName || '未指定'}}</text>
+      </view>
+      <view class="club-action">
+        <text class="action-btn leader" bindtap="onSetLeader" data-id="{{item.id}}" data-name="{{item.name}}">任命社长</text>
+        <text class="action-btn disable" bindtap="onDisable" data-id="{{item.id}}" data-name="{{item.name}}">禁用</text>
+        <text class="action-btn dissolve" bindtap="onDissolve" data-id="{{item.id}}" data-name="{{item.name}}">解散</text>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{clubs.length === 0}}">
+    <text>暂无社团</text>
+  </view>
+</view>

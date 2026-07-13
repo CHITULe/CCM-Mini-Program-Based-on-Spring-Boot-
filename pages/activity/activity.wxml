@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="activity-list">
+    <view class="activity-item" wx:for="{{activities}}" wx:key="id" bindtap="onDetail" data-id="{{item.id}}">
+      <view class="activity-cover">
+        <image src="{{item.cover}}" mode="aspectFill" />
+      </view>
+      <view class="activity-info">
+        <text class="activity-title">{{item.title}}</text>
+        <text class="activity-club">{{item.clubName}}</text>
+        <view class="activity-meta">
+          <text class="activity-time">{{item.startTime}}</text>
+          <text class="activity-location">{{item.location}}</text>
+        </view>
+        <view class="activity-status">
+          <text class="status-tag">{{item.status === 'PUBLISHED' ? '进行中' : item.status}}</text>
+          <text class="participants">{{item.currentParticipants || 0}}/{{item.maxParticipants > 0 ? item.maxParticipants : '不限'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="empty" wx:if="{{activities.length === 0}}">
+    <text>暂无活动</text>
+  </view>
+</view>

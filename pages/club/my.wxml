@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{tab === 'joined' ? 'active' : ''}}" bindtap="switchTab" data-tab="joined">已加入</view>
+    <view class="tab {{tab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">申请中</view>
+  </view>
+
+  <view class="club-list">
+    <view class="club-item" wx:for="{{clubs}}" wx:key="id" bindtap="onClubDetail" data-id="{{item.id}}" data-club="{{item}}">
+      <view class="club-avatar">
+        <image src="{{item.avatar || '/images/default-club.png'}}" mode="aspectFill" />
+      </view>
+      <view class="club-info">
+        <text class="club-name">{{item.name}}</text>
+        <text class="club-category">{{item.category}}</text>
+        <text class="club-role" wx:if="{{item.role === 'LEADER'}}">社长</text>
+      </view>
+      <text class="club-arrow">></text>
+    </view>
+    <view class="empty" wx:if="{{clubs.length === 0}}">
+      <text>暂无{{tab === 'joined' ? '加入的社团' : '申请中的社团'}}</text>
+      <button class="btn-link" bindtap="goExplore" wx:if="{{tab === 'joined'}}">去探索社团</button>
+    </view>
+  </view>
+</view>

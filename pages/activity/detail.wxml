@@ -1,0 +1,127 @@
+<view class="container">
+  <view class="activity-header">
+    <image class="activity-cover" src="{{activity.cover}}" mode="aspectFill" />
+  </view>
+  
+  <view class="card">
+    <text class="title">{{activity.title}}</text>
+    <view class="info-row">
+      <text class="label">主办社团:</text>
+      <text class="value">{{activity.clubName}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">活动时间:</text>
+      <text class="value">{{activity.startTime}} - {{activity.endTime}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">活动地点:</text>
+      <text class="value">{{activity.location}}</text>
+    </view>
+    <!-- 社长/创建者专属：显示签到码 -->
+    <view class="info-row" wx:if="{{canShowQRCode}}">
+      <text class="label">签到码:</text>
+      <text class="value sign-code">{{activity.signCode}}</text>
+    </view>
+  </view>
+  
+  <!-- 报名信息卡片 -->
+  <view class="card registration-card">
+    <view class="reg-header">
+      <view class="reg-stat">
+        <text class="reg-num">{{registrationCount || 0}}</text>
+        <text class="reg-label">已报名 / {{activity.maxParticipants || '不限'}}</text>
+      </view>
+      <view class="reg-status {{isRegistered ? 'registered' : ''}}">
+        <text>{{isRegistered ? '已报名' : '未报名'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 社长/创建者专属区域 -->
+  <block wx:if="{{canShowQRCode}}">
+    <!-- 二维码卡片 -->
+    <view class="card qr-card">
+      <view class="qr-header">
+        <text class="subtitle">签到二维码</text>
+        <view class="refresh-code-btn" bindtap="onRefreshQRCode">
+          <text class="icon">↻</text>
+          <text class="text">刷新</text>
+        </view>
+      </view>
+      <!-- 实时更新提示 -->
+      <view class="qr-updated-tip" wx:if="{{qrcodeUpdated}}">
+        <text class="pulse-icon">●</text>
+        <text>二维码已实时更新</text>
+      </view>
+      <text class="qr-hint">将此二维码分享给社团成员扫码签到（二维码15秒自动刷新）</text>
+      <view class="qr-wrapper">
+        <image class="qr-image" src="{{qrcodeUrl}}" mode="aspectFit" />
+      </view>
+      <text class="qr-code-text">{{activity.signCode}}</text>
+    </view>
+    
+    <!-- 签到统计卡片 -->
+    <view class="card sign-stat-card">
+      <view class="stat-header">
+        <text class="subtitle">签到统计</text>
+        <view class="refresh-btn" bindtap="loadSignRecords">
+          <text class="icon">⟳</text>
+          <text class="text">刷新</text>
+        </view>
+      </view>
+      <view class="stat-numbers">
+        <view class="stat-item">
+          <text class="stat-num">{{signCount}}</text>
+          <text class="stat-label">已签到</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-num">{{activity.maxParticipants || '-'}}</text>
+          <text class="stat-label">限报人数</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 签到人员列表 -->
+    <view class="card sign-list-card">
+      <text class="subtitle">签到人员</text>
+      <view class="sign-list" wx:if="{{signRecords.length > 0}}">
+        <view class="sign-item" wx:for="{{signRecords}}" wx:key="id">
+          <view class="sign-avatar">
+            <text class="avatar-text">{{item.nickname ? item.nickname.substr(0, 1) : '?'}}</text>
+          </view>
+          <view class="sign-info">
+            <text class="sign-name">{{item.nickname || '未知用户'}}</text>
+            <text class="sign-time">{{item.signTime}}</text>
+          </view>
+          <view class="sign-status signed">
+            <text class="status-text">已签到</text>
+          </view>
+        </view>
+      </view>
+      <view class="empty-sign" wx:else>
+        <text class="empty-icon">📋</text>
+        <text class="empty-text">暂无签到记录</text>
+        <text class="empty-hint">下拉页面可刷新签到状态</text>
+      </view>
+    </view>
+  </block>
+  
+  <!-- 普通用户提示 -->
+  <view class="card hint-card" wx:else>
+    <text class="hint-icon">📱</text>
+    <text class="hint-text">通过"扫码签到"扫描活动二维码即可签到</text>
+  </view>
+  
+  <view class="card">
+    <text class="title">活动详情</text>
+    <text class="text">{{activity.description || '暂无详情'}}</text>
+  </view>
+  
+  <!-- 按钮区域 -->
+  <view class="action-btns">
+    <button class="btn btn-primary" bindtap="onSign">扫码签到</button>
+    <button class="btn btn-default" bindtap="onFavorite">{{isFavorited ? '取消收藏' : '收藏活动'}}</button>
+    <button class="btn {{isRegistered ? 'btn-cancel' : 'btn-register'}}" bindtap="onRegister">{{isRegistered ? '取消报名' : '报名活动'}}</button>
+  </view>
+</view>

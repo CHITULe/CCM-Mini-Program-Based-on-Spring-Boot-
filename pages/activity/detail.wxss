@@ -1,0 +1,440 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx 30rpx;
+}
+
+.activity-header {
+  margin-bottom: 30rpx;
+}
+
+.activity-cover {
+  width: 100%;
+  height: 400rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 120rpx;
+  color: #fff;
+  overflow: hidden;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  font-size: 38rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 24rpx;
+  color: #333;
+}
+
+.info-row {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #999;
+  width: 160rpx;
+}
+
+.value {
+  font-size: 28rpx;
+  color: #333;
+  flex: 1;
+}
+
+.sign-code {
+  font-weight: bold;
+  color: #667eea;
+  font-size: 36rpx;
+}
+
+.text {
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: #666;
+}
+
+.action-btns {
+  display: flex;
+  gap: 20rpx;
+  padding: 30rpx 0 0;
+}
+
+.btn {
+  flex: 1;
+  padding: 28rpx;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  text-align: center;
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  font-weight: 500;
+}
+
+.btn-default {
+  background: #fff;
+  border: 2rpx solid #667eea;
+  color: #667eea;
+}
+
+.btn-register {
+  background: linear-gradient(135deg, #52c41a 0%, #73d13d 100%);
+  color: #fff;
+  font-weight: 500;
+}
+
+.btn-cancel {
+  background: #fff;
+  border: 2rpx solid #ff4d4f;
+  color: #ff4d4f;
+}
+
+/* 报名信息卡片 */
+.registration-card {
+  padding: 30rpx 40rpx;
+}
+
+.reg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.reg-stat {
+  display: flex;
+  align-items: baseline;
+}
+
+.reg-num {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #667eea;
+}
+
+.reg-label {
+  font-size: 26rpx;
+  color: #999;
+  margin-left: 16rpx;
+}
+
+.reg-status {
+  padding: 10rpx 24rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  background: #f0f0f0;
+  color: #999;
+}
+
+.reg-status.registered {
+  background: #e6f7ed;
+  color: #52c41a;
+}
+
+/* 二维码样式 */
+.qr-card {
+  text-align: center;
+}
+
+.qr-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.qr-header .subtitle {
+  margin-bottom: 0;
+}
+
+.refresh-code-btn {
+  position: absolute;
+  right: 40rpx;
+  display: flex;
+  align-items: center;
+  color: #667eea;
+  font-size: 24rpx;
+  padding: 8rpx 16rpx;
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: 20rpx;
+}
+
+.refresh-code-btn .icon {
+  font-size: 28rpx;
+  margin-right: 4rpx;
+}
+
+.subtitle {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.qr-hint {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 30rpx;
+}
+
+/* 实时更新提示样式 */
+.qr-updated-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx 24rpx;
+  background: linear-gradient(135deg, #52c41a 0%, #73d13d 100%);
+  border-radius: 30rpx;
+  margin-bottom: 20rpx;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.qr-updated-tip text {
+  font-size: 24rpx;
+  color: #fff;
+  font-weight: 500;
+}
+
+.pulse-icon {
+  margin-right: 8rpx;
+  animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 0.9;
+  }
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.qr-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  padding: 20rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.qr-canvas {
+  width: 360rpx;
+  height: 360rpx;
+}
+
+.qr-image {
+  width: 360rpx;
+  height: 360rpx;
+}
+
+.qr-code-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #667eea;
+  letter-spacing: 4rpx;
+}
+
+/* 签到统计样式 */
+.sign-stat-card {
+  padding: 30rpx 40rpx;
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.refresh-btn {
+  display: flex;
+  align-items: center;
+  color: #667eea;
+  font-size: 24rpx;
+  padding: 8rpx 16rpx;
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: 20rpx;
+}
+
+.refresh-btn .icon {
+  font-size: 28rpx;
+  margin-right: 4rpx;
+}
+
+.stat-numbers {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.stat-item {
+  text-align: center;
+  flex: 1;
+}
+
+.stat-num {
+  display: block;
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #667eea;
+  line-height: 1.2;
+}
+
+.stat-label {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.stat-divider {
+  width: 2rpx;
+  height: 80rpx;
+  background: #e8e8e8;
+}
+
+/* 签到列表样式 */
+.sign-list-card {
+  padding: 30rpx 40rpx;
+}
+
+.sign-list {
+  margin-top: 20rpx;
+}
+
+.sign-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.sign-item:last-child {
+  border-bottom: none;
+}
+
+.sign-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.avatar-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.sign-info {
+  flex: 1;
+}
+
+.sign-name {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.sign-time {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+
+.sign-status {
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+}
+
+.sign-status.signed {
+  background: #e6f7ed;
+  color: #52c41a;
+}
+
+.empty-sign {
+  text-align: center;
+  padding: 60rpx 0;
+}
+
+.empty-icon {
+  display: block;
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.empty-hint {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* 非成员提示 */
+.hint-card {
+  text-align: center;
+  padding: 40rpx;
+}
+
+.hint-icon {
+  display: block;
+  font-size: 60rpx;
+  margin-bottom: 16rpx;
+}
+
+.hint-text {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.hint-hint {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+}

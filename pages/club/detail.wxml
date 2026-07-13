@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="club-header">
+    <image class="club-avatar" src="{{club.avatar}}" mode="aspectFill" />
+    <view class="club-info">
+      <text class="club-name">{{club.name}}</text>
+      <text class="club-category">{{club.category}}</text>
+      <text class="club-leader">负责人: {{club.leaderName}}</text>
+    </view>
+  </view>
+  
+  <view class="card">
+    <text class="title">社团简介</text>
+    <text class="text">{{club.description || '暂无简介'}}</text>
+  </view>
+  
+  <view class="card">
+    <text class="title">社团成员 ({{club.currentMembers}}/{{club.maxMembers}})</text>
+    <view class="member-list">
+      <view class="member-item" wx:for="{{members}}" wx:key="id">
+        <block wx:if="{{item.avatar && item.avatar.startsWith('http')}}">
+          <image class="member-avatar" src="{{item.avatar}}" />
+        </block>
+        <block wx:else>
+          <view class="member-avatar-emoji" style="background-color: {{item.avatarBgColor}}">
+            <text>{{item.avatarEmoji}}</text>
+          </view>
+        </block>
+        <text class="member-name">{{item.nickname}}</text>
+        <text class="member-role">{{item.role === 'LEADER' ? '社长' : '成员'}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="card">
+    <text class="title">社团活动</text>
+    <view class="activity-list">
+      <view class="activity-item" wx:for="{{activities}}" wx:key="id" bindtap="onActivityDetail" data-id="{{item.id}}">
+        <text class="activity-title">{{item.title}}</text>
+        <text class="activity-time">{{item.startTime}}</text>
+      </view>
+      <view class="empty" wx:if="{{activities.length === 0}}">暂无活动</view>
+    </view>
+  </view>
+  
+  <view class="action-btns">
+    <button class="btn btn-primary" wx:if="{{!isMember}}" bindtap="onApply">申请加入</button>
+    <button class="btn btn-default" wx:if="{{isLeader}}" bindtap="onPublishActivity">发布活动</button>
+  </view>
+</view>

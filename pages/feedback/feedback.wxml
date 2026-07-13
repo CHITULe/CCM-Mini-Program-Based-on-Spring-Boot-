@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="header">
+    <text class="title">意见反馈</text>
+    <text class="subtitle">您的反馈是我们前进的动力</text>
+  </view>
+  <view class="form">
+    <view class="input-group">
+      <text class="label">反馈内容</text>
+      <textarea class="textarea" placeholder="请详细描述您的问题或建议..." value="{{content}}" bindinput="onContentInput" />
+    </view>
+    <view class="input-group">
+      <text class="label">联系方式</text>
+      <text class="hint">选填，方便我们与您联系</text>
+      <input class="input" placeholder="手机号或邮箱" value="{{contact}}" bindinput="onContactInput" />
+    </view>
+    <button class="btn btn-primary" bindtap="onSubmit">提交反馈</button>
+  </view>
+</view>

@@ -1,0 +1,17 @@
+<view class="container">
+  <view class="club-card">
+    <image class="club-avatar" src="{{club.avatar}}" mode="aspectFill" />
+    <view class="club-info">
+      <text class="club-name">{{club.name}}</text>
+      <text class="club-category">{{club.category}}</text>
+    </view>
+  </view>
+
+  <view class="form">
+    <view class="form-item">
+      <text class="label">申请理由</text>
+      <textarea class="textarea" placeholder="请简单介绍一下自己，以及为什么想加入该社团" value="{{reason}}" bindinput="onReasonInput" />
+    </view>
+    <button class="btn btn-primary" bindtap="onSubmit">提交申请</button>
+  </view>
+</view>

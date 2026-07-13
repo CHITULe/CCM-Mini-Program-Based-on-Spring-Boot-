@@ -1,0 +1,68 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx 30rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  padding: 20rpx 0 30rpx;
+  color: #fff;
+}
+
+.club-list {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24rpx;
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.club-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 36rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.club-item:last-child {
+  border-bottom: none;
+}
+
+.club-info {
+  flex: 1;
+}
+
+.club-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.club-category {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.club-arrow {
+  color: #ccc;
+  font-size: 28rpx;
+}
+
+.empty {
+  text-align: center;
+  padding: 150rpx 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 30rpx;
+}
+
+.tip {
+  display: block;
+  margin-top: 30rpx;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+}

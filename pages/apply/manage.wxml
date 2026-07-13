@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{tab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">
+      待审核 <text class="badge" wx:if="{{pendingCount > 0}}">{{pendingCount}}</text>
+    </view>
+    <view class="tab {{tab === 'approved' ? 'active' : ''}}" bindtap="switchTab" data-tab="approved">已通过</view>
+    <view class="tab {{tab === 'rejected' ? 'active' : ''}}" bindtap="switchTab" data-tab="rejected">已拒绝</view>
+  </view>
+
+  <view class="apply-list">
+    <view class="apply-item" wx:for="{{applies}}" wx:key="id">
+      <view class="apply-info">
+        <text class="apply-user">{{item.nickname}}</text>
+        <text class="apply-club">申请加入: {{item.clubName}}</text>
+        <text class="apply-reason" wx:if="{{item.reason}}">申请理由: {{item.reason}}</text>
+        <text class="apply-time">申请时间: {{item.createTime}}</text>
+      </view>
+      <view class="apply-action" wx:if="{{item.status === 'PENDING'}}">
+        <text class="action-btn approve" bindtap="onApprove" data-id="{{item.id}}">通过</text>
+        <text class="action-btn reject" bindtap="onReject" data-id="{{item.id}}">拒绝</text>
+      </view>
+      <view class="apply-status" wx:else>
+        <text class="status-text {{item.status}}">{{item.status === 'APPROVED' ? '已通过' : '已拒绝'}}</text>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{applies.length === 0}}">
+      <text>暂无{{tab === 'pending' ? '待审核' : tab === 'approved' ? '已通过' : '已拒绝'}}的申请</text>
+    </view>
+  </view>
+</view>

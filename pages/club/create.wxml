@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="header">
+    <text class="title">创建社团</text>
+    <text class="subtitle">填写社团信息，开启精彩校园生活</text>
+  </view>
+  
+  <view class="form">
+    <view class="input-group">
+      <text class="label">社团名称</text>
+      <input class="input" placeholder="请输入社团名称" value="{{name}}" bindinput="onNameInput" />
+    </view>
+    
+    <view class="input-group">
+      <text class="label">社团分类</text>
+      <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="picker">{{categories[categoryIndex]}}</view>
+      </picker>
+    </view>
+    
+    <view class="input-group">
+      <text class="label">社团简介</text>
+      <textarea class="textarea" placeholder="请输入社团简介" value="{{description}}" bindinput="onDescInput" />
+    </view>
+    
+    <view class="input-group">
+      <text class="label">人数上限</text>
+      <input class="input" type="number" placeholder="请输入人数上限" value="{{maxMembers}}" bindinput="onMaxInput" />
+    </view>
+    
+    <button class="btn btn-primary" bindtap="onSubmit">创建社团</button>
+  </view>
+</view>

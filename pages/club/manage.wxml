@@ -1,0 +1,119 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{tab === 'info' ? 'active' : ''}}" bindtap="switchTab" data-tab="info">社团信息</view>
+    <view class="tab {{tab === 'members' ? 'active' : ''}}" bindtap="switchTab" data-tab="members">成员管理</view>
+    <view class="tab {{tab === 'applies' ? 'active' : ''}}" bindtap="switchTab" data-tab="applies">申请管理</view>
+    <view class="tab {{tab === 'notices' ? 'active' : ''}}" bindtap="switchTab" data-tab="notices">公告管理</view>
+    <view class="tab {{tab === 'activities' ? 'active' : ''}}" bindtap="switchTab" data-tab="activities">活动管理</view>
+  </view>
+
+  <!-- 社团信息 -->
+  <view class="tab-content" wx:if="{{tab === 'info'}}">
+    <view class="form">
+      <view class="form-item">
+        <text class="label">社团名称</text>
+        <input class="input" value="{{club.name}}" bindinput="onNameInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">社团简介</text>
+        <textarea class="textarea" value="{{club.description}}" bindinput="onDescInput" />
+      </view>
+      <view class="form-item">
+        <text class="label">分类</text>
+        <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+          <view class="picker">{{categories[categoryIndex]}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="label">人数上限</text>
+        <input class="input" type="number" value="{{club.maxMembers}}" bindinput="onMaxInput" />
+      </view>
+      <button class="btn" type="primary" bindtap="saveClub">保存修改</button>
+    </view>
+  </view>
+
+  <!-- 成员管理 -->
+  <view class="tab-content" wx:if="{{tab === 'members'}}">
+    <view class="member-list">
+      <view class="member-item" wx:for="{{members}}" wx:key="id">
+        <view class="member-info">
+          <text class="member-name">{{item.nickname}}</text>
+          <text class="member-role">{{item.role === 'LEADER' ? '社长' : '成员'}}</text>
+        </view>
+        <view class="member-action" wx:if="{{item.role !== 'LEADER'}}">
+          <text class="action-btn delete" bindtap="removeMember" data-id="{{item.userId}}" data-name="{{item.nickname}}">移除</text>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{members.length === 0}}">暂无成员</view>
+    </view>
+  </view>
+
+  <!-- 申请管理 -->
+  <view class="tab-content" wx:if="{{tab === 'applies'}}">
+    <view class="apply-list">
+      <view class="apply-item" wx:for="{{pendingApplies}}" wx:key="id">
+        <view class="apply-info">
+          <text class="apply-name">{{item.nickname || '用户' + item.userId}}</text>
+          <text class="apply-reason">{{item.reason || '无申请理由'}}</text>
+          <text class="apply-time">申请时间: {{item.createTime}}</text>
+        </view>
+        <view class="apply-action">
+          <text class="action-btn approve" bindtap="reviewApply" data-id="{{item.id}}" data-action="approve">通过</text>
+          <text class="action-btn reject" bindtap="reviewApply" data-id="{{item.id}}" data-action="reject">拒绝</text>
+          <text class="action-btn del" bindtap="deleteApplyItem" data-id="{{item.id}}">删除</text>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{pendingApplies.length === 0}}">暂无待处理的申请</view>
+    </view>
+  </view>
+
+  <!-- 公告管理 -->
+  <view class="tab-content" wx:if="{{tab === 'notices'}}">
+    <button class="add-btn" bindtap="showAddNotice">+ 发布公告</button>
+    <view class="notice-list">
+      <view class="notice-item" wx:for="{{notices}}" wx:key="id">
+        <view class="notice-info">
+          <text class="notice-title">{{item.title}}</text>
+          <text class="notice-time">{{item.createTime}}</text>
+        </view>
+        <view class="notice-action">
+          <text class="action-btn" bindtap="editNotice" data-id="{{item.id}}" data-title="{{item.title}}" data-content="{{item.content}}">编辑</text>
+          <text class="action-btn delete" bindtap="deleteNotice" data-id="{{item.id}}">删除</text>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{notices.length === 0}}">暂无公告</view>
+    </view>
+  </view>
+
+  <!-- 活动管理 -->
+  <view class="tab-content" wx:if="{{tab === 'activities'}}">
+    <view class="toolbar" wx:if="{{activities.length > 0}}">
+      <button class="toolbar-btn" bindtap="toggleActivityEditMode">{{isActivityEditMode ? '完成' : '编辑'}}</button>
+      <text class="toolbar-btn" bindtap="onActivitySelectAll" wx:if="{{isActivityEditMode}}">
+        {{activitySelectedIds.length === activities.length ? '取消全选' : '全选'}}
+      </text>
+      <text class="toolbar-btn delete" bindtap="onActivityDeleteSelected" wx:if="{{isActivityEditMode && activitySelectedIds.length > 0}}">
+        删除选中({{activitySelectedIds.length}})
+      </text>
+    </view>
+    <button class="add-btn" bindtap="createActivity">+ 创建活动</button>
+    <view class="activity-list">
+      <view class="activity-item {{item.selected ? 'selected' : ''}}" wx:for="{{activities}}" wx:key="id"
+            bindtap="{{isActivityEditMode ? 'onActivitySelect' : ''}}" data-id="{{item.id}}">
+        <view class="checkbox" wx:if="{{isActivityEditMode}}">
+          <view class="checkbox-inner {{item.selected ? 'checked' : ''}}"></view>
+        </view>
+        <view class="activity-info">
+          <text class="activity-title">{{item.title}}</text>
+          <text class="activity-status">状态: {{item.status}}</text>
+        </view>
+        <view class="activity-action" wx:if="{{!isActivityEditMode}}">
+          <text class="action-btn" wx:if="{{item.status === 'PENDING'}}" bindtap="publishActivity" data-id="{{item.id}}">发布</text>
+          <text class="action-btn" bindtap="viewActivity" data-id="{{item.id}}">查看</text>
+          <text class="action-btn delete" bindtap="onActivityDeleteOne" data-id="{{item.id}}">删除</text>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{activities.length === 0}}">暂无活动</view>
+    </view>
+  </view>
+</view>

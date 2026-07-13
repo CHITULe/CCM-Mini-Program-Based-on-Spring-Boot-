@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{tab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">
+      待审核 <text class="badge" wx:if="{{pendingCount > 0}}">{{pendingCount}}</text>
+    </view>
+    <view class="tab {{tab === 'published' ? 'active' : ''}}" bindtap="switchTab" data-tab="published">已发布</view>
+  </view>
+
+  <view class="activity-list">
+    <view class="activity-item" wx:for="{{activities}}" wx:key="id">
+      <view class="activity-info">
+        <text class="activity-title">{{item.title}}</text>
+        <text class="activity-club">社团: {{item.clubName}}</text>
+        <text class="activity-time">时间: {{item.startTime}}</text>
+        <text class="activity-status">创建者: {{item.createName}}</text>
+      </view>
+      <view class="activity-action">
+        <text class="action-btn approve" wx:if="{{item.status === 'PENDING'}}" bindtap="onApprove" data-id="{{item.id}}">通过</text>
+        <text class="action-btn delete" bindtap="onDelete" data-id="{{item.id}}">删除</text>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{activities.length === 0}}">
+      <text>暂无{{tab === 'pending' ? '待审核' : '已发布'}}的活动</text>
+    </view>
+  </view>
+</view>
